@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCU Archive — শিক্ষার্থীদের খবর ও লেখা</title>
+<meta name="description" content="DCU Archive — ক্যাম্পাসের খবর, নোটিশ, মতামত ও শিক্ষার্থীদের লেখা।">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#122a4a; --navy2:#0d2038; --maroon:#9a1b34; --maroon2:#7d1529;
+  --ink:#191818; --mute:#6a6a6a; --line:#e7e4df; --bg:#ffffff; --soft:#f7f5f1;
+  --tag:#9a1b34; --gold:#d98a1c;
+  --serif:'Noto Serif Bengali','Hind Siliguri',Georgia,serif;
+  --sans:'Hind Siliguri','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* masthead */
+header.site{border-bottom:3px solid var(--maroon);background:var(--bg);position:sticky;top:0;z-index:20}
+.topbar{background:var(--navy);color:#dfe6f0;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:34px;gap:10px}
+.topbar .date{opacity:.85}
+.topbar .tline{opacity:.9;font-weight:500;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 14px}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand .mark{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.22);background:var(--navy)}
+.brand h1{font-family:var(--serif);font-weight:800;font-size:30px;line-height:1;color:var(--navy);letter-spacing:.2px}
+.brand .sub{font-size:12px;color:var(--mute);font-weight:500;margin-top:3px}
+.search{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-width:150px}
+.search input{border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;width:100%;color:var(--ink)}
+.search svg{flex:none;color:var(--mute)}
+
+/* category nav */
+nav.cats{border-top:1px solid var(--line);background:var(--bg)}
+nav.cats .row{display:flex;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:none}
+nav.cats .row::-webkit-scrollbar{display:none}
+nav.cats button{border:0;background:transparent;color:var(--ink);font-size:14.5px;font-weight:600;padding:7px 14px;border-radius:999px;white-space:nowrap;flex:none}
+nav.cats button:hover{background:var(--soft)}
+nav.cats button.on{background:var(--navy);color:#fff}
+
+/* layout */
+main{padding:24px 0 10px;min-height:60vh}
+.lead{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--maroon);display:flex;align-items:center;gap:10px;margin:2px 0 16px}
+.lead::after{content:"";height:1px;background:var(--line);flex:1}
+
+/* featured */
+.feat{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-bottom:30px;align-items:center}
+.feat .cover{aspect-ratio:16/10;border-radius:14px;overflow:hidden}
+.feat .tag{display:inline-block;background:var(--maroon);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:5px;letter-spacing:.3px}
+.feat h2{font-family:var(--serif);font-weight:800;font-size:34px;line-height:1.22;color:var(--navy);margin:12px 0 10px}
+.feat p{color:#44423f;font-size:16.5px;margin-bottom:12px}
+.feat .meta{font-size:13.5px;color:var(--mute);font-weight:500}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;cursor:pointer;border-bottom:1px solid var(--line);padding-bottom:18px}
+.card .cover{aspect-ratio:16/10;border-radius:11px;overflow:hidden;margin-bottom:12px}
+.card .tag{display:inline-block;color:var(--maroon);font-size:12px;font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+.card h3{font-family:var(--serif);font-weight:700;font-size:20.5px;line-height:1.3;color:var(--navy);margin-bottom:7px}
+.card p{color:#55534f;font-size:14.5px;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{font-size:12.5px;color:var(--mute);margin-top:auto;font-weight:500}
+.card:hover h3{color:var(--maroon)}
+
+/* placeholder cover */
+.ph{width:100%;height:100%;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden}
+.ph span{position:relative;color:#fff;font-family:var(--serif);font-weight:700;font-size:18px;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.18),transparent 55%)}
+
+/* article view */
+.article{max-width:740px;margin:0 auto}
+.back{display:inline-flex;align-items:center;gap:7px;color:var(--maroon);font-weight:600;font-size:14.5px;margin-bottom:18px;background:none;border:0}
+.article .tag{display:inline-block;background:var(--maroon);color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:5px;letter-spacing:.3px}
+.article h1{font-family:var(--serif);font-weight:800;font-size:38px;line-height:1.25;color:var(--navy);margin:14px 0 12px}
+.article .byline{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--mute);font-size:14px;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:20px}
+.article .byline b{color:var(--ink);font-weight:600}
+.article .hero{aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-bottom:8px}
+.article .cap{font-size:12.5px;color:var(--mute);margin-bottom:22px;text-align:center}
+.article .body p{font-size:18px;line-height:1.85;color:#2a2927;margin-bottom:20px}
+.article .body h2{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--navy);margin:26px 0 12px}
+.article .body blockquote{border-left:4px solid var(--maroon);background:var(--soft);padding:16px 20px;border-radius:0 10px 10px 0;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--navy);margin:22px 0}
+.sharebar{display:flex;gap:10px;align-items:center;margin:26px 0 10px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.sharebar span{font-size:14px;color:var(--mute);font-weight:600}
+.sharebar a,.sharebar button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy)}
+.more{margin-top:40px}
+
+/* footer */
+footer.site{background:var(--navy2);color:#c3cedd;margin-top:40px;padding:34px 0}
+footer .cols{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between}
+footer h4{font-family:var(--serif);color:#fff;font-size:20px;margin-bottom:8px}
+footer p{font-size:14px;max-width:420px;opacity:.9}
+footer .credit{font-size:13px;opacity:.8;margin-top:6px}
+footer .legal{border-top:1px solid rgba(255,255,255,.12);margin-top:22px;padding-top:16px;font-size:12.5px;opacity:.7;line-height:1.7}
+.empty{text-align:center;color:var(--mute);padding:60px 0;font-size:16px}
+
+@media(max-width:720px){
+  .feat{grid-template-columns:1fr;gap:16px}
+  .feat h2{font-size:27px}
+  .brand h1{font-size:24px}.brand .mark{width:40px;height:40px;font-size:21px}
+  .masthead{flex-wrap:wrap}.search{order:3;width:100%}
+  .article h1{font-size:28px}
+  .article .body p{font-size:17px}
+  .topbar .tline{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="topbar"><div class="wrap">
+    <span class="date" id="today">—</span>
+    <span class="tline">ক্যাম্পাসের খবর · নোটিশ · মতামত · শিক্ষার্থীদের লেখা</span>
+  </div></div>
+  <div class="wrap masthead">
+    <div class="brand" onclick="go('')">
+      <img class="mark" src="logo.jpg" alt="DCU Archive লোগো">
+      <div><h1>DCU Archive</h1><div class="sub">শিক্ষার্থীদের কণ্ঠস্বর</div></div>
+    </div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="q" type="search" placeholder="খবর বা লেখা খুঁজুন…" autocomplete="off">
+    </label>
+  </div>
+  <nav class="cats"><div class="wrap"><div class="row" id="cats"></div></div></nav>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>DCU Archive</h4>
+      <p>ক্যাম্পাসের খবর, নোটিশ, মতামত ও শিক্ষার্থীদের লেখা প্রকাশের একটি স্বাধীন উদ্যোগ। সত্য, যাচাই করা তথ্য ও সবার প্রতি সম্মানই আমাদের অঙ্গীকার।</p>
+    </div>
+    <div>
+      <h4>যোগাযোগ</h4>
+      <p>লেখা পাঠাতে বা মতামত জানাতে সম্পাদকীয় ডেস্কে যোগাযোগ করুন।</p>
+    </div>
+  </div>
+</div></footer>
+
+<script src="articles.js"></script>
+<script>
+var ALL = (window.ARTICLES||[]).slice();
+var state = { cat:'সব', q:'' };
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var CATCOLORS={'ক্যাম্পাস':['#1d3f6e','#122a4a'],'নোটিশ':['#2f6f5e','#1d4a3e'],'মতামত':['#9a1b34','#7d1529'],'ফিচার':['#b5721a','#8a5512'],'ইভেন্ট':['#4a3b8a','#332a66'],'খবর':['#1d3f6e','#122a4a']};
+function phCover(a){var c=CATCOLORS[a.category]||['#1d3f6e','#122a4a'];return '<div class="ph" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"><span>'+esc(a.category)+'</span></div>'}
+function cover(a){return a.image ? '<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.outerHTML=\''+phCover(a).replace(/'/g,"\\'")+'\'">' : phCover(a)}
+
+function cats(){
+  var set=['সব']; ALL.forEach(function(a){if(set.indexOf(a.category)<0)set.push(a.category)});
+  $('#cats').innerHTML=set.map(function(c){return '<button class="'+(c===state.cat?'on':'')+'" onclick="setCat(\''+c+'\')">'+esc(c)+'</button>'}).join('');
+}
+function setCat(c){state.cat=c;location.hash='';cats();render()}
+window.setCat=setCat;
+
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  return ALL.filter(function(a){
+    if(state.cat!=='সব' && a.category!==state.cat) return false;
+    if(!q) return true;
+    var hay=(a.title+' '+a.excerpt+' '+a.author+' '+(a.body||[]).map(function(b){return b.text}).join(' ')).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+}
+function card(a){
+  return '<div class="card" onclick="go(\''+a.id+'\')"><div class="cover">'+cover(a)+'</div>'
+    +'<div class="tag">'+esc(a.category)+'</div><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt)+'</p>'
+    +'<div class="meta">'+esc(a.author)+' · '+esc(a.date)+'</div></div>';
+}
+function home(){
+  var list=filtered();
+  if(!list.length){ $('#view').innerHTML='<div class="empty">কোনো লেখা পাওয়া যায়নি।</div>'; return; }
+  var html='';
+  var start=0;
+  if(state.cat==='সব' && !state.q){
+    var f=list.filter(function(a){return a.featured})[0]||list[0];
+    html+='<div class="lead">সর্বশেষ</div>';
+    html+='<div class="feat"><div class="cover" onclick="go(\''+f.id+'\')" style="cursor:pointer">'+cover(f)+'</div>'
+      +'<div><span class="tag">'+esc(f.category)+'</span><h2 onclick="go(\''+f.id+'\')" style="cursor:pointer">'+esc(f.title)+'</h2>'
+      +'<p>'+esc(f.excerpt)+'</p><div class="meta">'+esc(f.author)+' · '+esc(f.date)+'</div></div></div>';
+    list=list.filter(function(a){return a.id!==f.id});
+  } else {
+    html+='<div class="lead">'+(state.q?('"'+esc(state.q)+'" — ফলাফল'):esc(state.cat))+'</div>';
+  }
+  html+='<div class="grid">'+list.map(card).join('')+'</div>';
+  $('#view').innerHTML=html;
+}
+function article(id){
+  var a=ALL.filter(function(x){return x.id===id})[0];
+  if(!a){ go(''); return; }
+  var bodyHtml=(a.body||[]).map(function(b){
+    if(b.type==='h') return '<h2>'+esc(b.text)+'</h2>';
+    if(b.type==='quote') return '<blockquote>'+esc(b.text)+'</blockquote>';
+    return '<p>'+esc(b.text)+'</p>';
+  }).join('');
+  var rel=ALL.filter(function(x){return x.id!==a.id && x.category===a.category}).slice(0,3);
+  if(rel.length<2) rel=ALL.filter(function(x){return x.id!==a.id}).slice(0,3);
+  var html='<article class="article"><button class="back" onclick="go(\'\')">‹ সব খবর</button>'
+    +'<span class="tag">'+esc(a.category)+'</span><h1>'+esc(a.title)+'</h1>'
+    +'<div class="byline"><span>লিখেছেন <b>'+esc(a.author)+'</b></span><span>'+esc(a.date)+'</span></div>'
+    +(a.image?'<div class="hero">'+cover(a)+'</div>':'')
+    +'<div class="body">'+bodyHtml+'</div>'
+    +'<div class="sharebar"><span>শেয়ার:</span>'
+      +'<a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href)+'" target="_blank" rel="noopener">Facebook</a>'
+      +'<button onclick="copyLink()">লিংক কপি</button></div>'
+    +'</article>'
+    +(rel.length?'<div class="more"><div class="lead">আরও পড়ুন</div><div class="grid">'+rel.map(card).join('')+'</div></div>':'');
+  $('#view').innerHTML=html;
+  window.scrollTo(0,0);
+}
+function copyLink(){ try{navigator.clipboard.writeText(location.href)}catch(e){} }
+window.copyLink=copyLink;
+function go(id){ location.hash = id ? ('#/a/'+id) : '#'; }
+window.go=go;
+
+function render(){
+  var h=location.hash||'';
+  var m=h.match(/^#\/a\/(.+)$/);
+  if(m){ article(decodeURIComponent(m[1])); }
+  else { home(); }
+}
+window.addEventListener('hashchange',render);
+$('#q').addEventListener('input',function(e){state.q=e.target.value;if(location.hash.indexOf('#/a/')===0)location.hash='';render()});
+
+(function(){
+  var d=new Date();
+  var mon=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  var day=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[+d]})};
+  $('#today').textContent=day[d.getDay()]+', '+bn(d.getDate())+' '+mon[d.getMonth()]+' '+bn(d.getFullYear());
+  cats(); render();
+})();
+</script>
+</body>
+</html>
