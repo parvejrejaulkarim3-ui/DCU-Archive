@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCU Archive — নতুন লেখা তৈরি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#122a4a;--maroon:#9a1b34;--ink:#191818;--mute:#6a6a6a;--line:#e2ded8;--soft:#f7f5f1;--serif:'Noto Serif Bengali',serif;--sans:'Hind Siliguri',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--soft);color:var(--ink);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+header .mark{width:40px;height:40px;border-radius:9px;background:linear-gradient(135deg,var(--maroon),#7d1529);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:21px}
+header h1{font-family:var(--serif);font-size:24px;color:var(--navy)}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--navy)}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#ffff;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--navy)}
+textarea{resize:vertical;min-height:70px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field{margin-bottom:14px}
+.blocks .blk{display:flex;gap:8px;margin-bottom:10px;align-items:flex-start}
+.blocks .blk select{width:130px;flex:none}
+.blocks .blk button{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;width:42px;color:var(--maroon);font-size:18px;cursor:pointer}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{border:0;border-radius:9px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.btn.primary{background:var(--navy);color:#fff}
+.btn.mar{background:var(--maroon);color:#fff}
+pre{background:#0d2038;color:#d7e2f2;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.steps{background:#fff6ec;border:1px solid #f1d6ad;border-radius:12px;padding:14px 16px;font-size:14px;color:#6b4a18;margin-bottom:18px}
+.steps b{color:#8a5512}
+.note{background:#fdeef0;border:1px solid #f1c2cc;border-radius:12px;padding:12px 15px;font-size:13.5px;color:#7d1529;margin-bottom:18px;line-height:1.7}
+a.back{color:var(--maroon);font-weight:600;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="mark">DA</div><h1>নতুন লেখা তৈরি</h1></header>
+  <div class="hint">ফর্মটি পূরণ করুন → নিচের “কোড তৈরি করুন” চাপুন → তৈরি হওয়া কোড কপি করে <b>articles.js</b> ফাইলের তালিকার শুরুতে বসান।</div>
+
+  <div class="note">মনে রাখবেন — কারো নামে <b>যাচাই-না-করা অভিযোগ</b> বা কারো <b>ব্যক্তিগত/আপত্তিকর ছবি</b> প্রকাশ করবেন না। অভিযোগ-সংক্রান্ত খবরে দুই পক্ষের বক্তব্য ও যাচাই করা তথ্য দিন।</div>
+
+  <div class="card">
+    <div class="field"><label>শিরোনাম</label><input id="title" placeholder="যেমন: ক্যাম্পাসে বিজ্ঞান মেলা শুরু"></div>
+    <div class="row">
+      <div><label>ক্যাটাগরি</label><input id="category" list="catlist" placeholder="ক্যাম্পাস / নোটিশ / মতামত…"><datalist id="catlist"><option>ক্যাম্পাস</option><option>নোটিশ</option><option>মতামত</option><option>ফিচার</option><option>ইভেন্ট</option><option>খবর</option></datalist></div>
+      <div><label>লেখক / সূত্র</label><input id="author" placeholder="নিজস্ব প্রতিবেদক"></div>
+    </div>
+    <div class="row">
+      <div><label>তারিখ</label><input id="date" placeholder="২১ ডিসেম্বর ২০২৬"></div>
+      <div><label>ছবির লিংক (ঐচ্ছিক)</label><input id="image" placeholder="images/mela.jpg বা https://…"></div>
+    </div>
+    <div class="field"><label>সংক্ষিপ্তসার (কার্ডে দেখাবে)</label><textarea id="excerpt" placeholder="১–২ বাক্যে খবরের সারমর্ম…"></textarea></div>
+  </div>
+
+  <div class="card">
+    <label>মূল লেখা (অনুচ্ছেদ / উপশিরোনাম / উদ্ধৃতি)</label>
+    <div class="blocks" id="blocks"></div>
+    <div class="addrow">
+      <button class="btn ghost" onclick="addBlk('p')">+ অনুচ্ছেদ</button>
+      <button class="btn ghost" onclick="addBlk('h')">+ উপশিরোনাম</button>
+      <button class="btn ghost" onclick="addBlk('quote')">+ উদ্ধৃতি</button>
+    </div>
+  </div>
+
+  <div class="addrow" style="margin-bottom:18px">
+    <button class="btn mar" onclick="gen()">কোড তৈরি করুন</button>
+    <button class="btn primary" onclick="copyCode()">কপি করুন</button>
+    <a class="back" href="index.html" style="align-self:center;margin-left:auto">‹ পোর্টালে ফিরুন</a>
+  </div>
+
+  <div class="steps"><b>কীভাবে যোগ করবেন:</b> ① নিচের কোড কপি করুন → ② <b>articles.js</b> খুলুন → ③ <code>window.ARTICLES = [</code> লাইনের ঠিক পরে কোডটি বসান (শেষে একটি কমা <code>,</code> দিন) → ④ সেভ/আপলোড করুন।</div>
+
+  <pre id="out">এখানে তৈরি কোড দেখা যাবে…</pre>
+</div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+function bnDate(){var d=new Date();var m=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];var bn=function(n){return String(n).replace(/[0-9]/g,function(x){return '০১২৩৪৫৬৭৮৯'[+x]})};return bn(d.getDate())+' '+m[d.getMonth()]+' '+bn(d.getFullYear())}
+$('#date').value=bnDate();
+var blocks=[];
+function addBlk(t,text){blocks.push({type:t,text:text||''});draw()}
+window.addBlk=addBlk;
+function draw(){
+  $('#blocks').innerHTML='';
+  blocks.forEach(function(b,i){
+    var d=document.createElement('div');d.className='blk';
+    var lbl={p:'অনুচ্ছেদ',h:'উপশিরোনাম',quote:'উদ্ধৃতি'};
+    d.innerHTML='<select>'+['p','h','quote'].map(function(t){return '<option value="'+t+'"'+(t===b.type?' selected':'')+'>'+lbl[t]+'</option>'}).join('')+'</select>'
+      +'<textarea rows="2" placeholder="লিখুন…">'+b.text.replace(/</g,'&lt;')+'</textarea>'
+      +'<button title="মুছুন">×</button>';
+    d.querySelector('select').onchange=function(e){blocks[i].type=e.target.value};
+    d.querySelector('textarea').oninput=function(e){blocks[i].text=e.target.value};
+    d.querySelector('button').onclick=function(){blocks.splice(i,1);draw()};
+    $('#blocks').appendChild(d);
+  });
+}
+addBlk('p');
+function slug(s){s=(s||'').toLowerCase().replace(/[^a-z0-9\u0980-\u09FF]+/g,'-').replace(/^-+|-+$/g,'');return s?s.slice(0,40):('post-'+Date.now())}
+function q(s){return JSON.stringify(s==null?'':String(s))}
+function gen(){
+  var id=slug($('#title').value)|| ('post-'+Date.now());
+  var body=blocks.filter(function(b){return b.text.trim()}).map(function(b){return '    { type: '+q(b.type)+', text: '+q(b.text.trim())+' }'});
+  var code='  {\n'
+    +'    id: '+q(id)+',\n'
+    +'    title: '+q($('#title').value.trim())+',\n'
+    +'    category: '+q($('#category').value.trim()||'খবর')+',\n'
+    +'    author: '+q($('#author').value.trim()||'নিজস্ব প্রতিবেদক')+',\n'
+    +'    date: '+q($('#date').value.trim())+',\n'
+    +'    image: '+q($('#image').value.trim())+',\n'
+    +'    featured: false,\n'
+    +'    excerpt: '+q($('#excerpt').value.trim())+',\n'
+    +'    body: [\n'+body.join(',\n')+'\n    ]\n'
+    +'  },';
+  $('#out').textContent=code;
+}
+window.gen=gen;
+function copyCode(){gen();try{navigator.clipboard.writeText($('#out').textContent)}catch(e){}}
+window.copyCode=copyCode;
+</script>
+</body>
+</html>
