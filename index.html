@@ -179,6 +179,7 @@ function card(a){
     +'<div class="meta">'+esc(a.author)+' · '+esc(a.date)+'</div></div>';
 }
 function home(){
+  document.title='DCU Archive — শিক্ষার্থীদের খবর ও লেখা';
   var list=filtered();
   if(!list.length){ $('#view').innerHTML='<div class="empty">কোনো লেখা পাওয়া যায়নি।</div>'; return; }
   var html='';
@@ -199,6 +200,7 @@ function home(){
 function article(id){
   var a=ALL.filter(function(x){return x.id===id})[0];
   if(!a){ go(''); return; }
+  document.title=a.title+' — DCU Archive';
   var bodyHtml=(a.body||[]).map(function(b){
     if(b.type==='h') return '<h2>'+esc(b.text)+'</h2>';
     if(b.type==='quote') return '<blockquote>'+esc(b.text)+'</blockquote>';
