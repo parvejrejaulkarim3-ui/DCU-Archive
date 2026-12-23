@@ -54,7 +54,8 @@ a.back{color:var(--maroon);font-weight:600;text-decoration:none;font-size:14px}
       <div><label>তারিখ</label><input id="date" placeholder="২১ ডিসেম্বর ২০২৬"></div>
       <div><label>ছবির লিংক (ঐচ্ছিক)</label><input id="image" placeholder="images/mela.jpg বা https://…"></div>
     </div>
-    <div class="field"><label>সংক্ষিপ্তসার (কার্ডে দেখাবে)</label><textarea id="excerpt" placeholder="১–২ বাক্যে খবরের সারমর্ম…"></textarea></div>
+    <div class="field"><label>সংক্ষিপ্তসার (কার্ডে ও ফেসবুক প্রিভিউতে দেখাবে)</label><textarea id="excerpt" placeholder="১–২ বাক্যে খবরের সারমর্ম…"></textarea></div>
+    <div class="field"><label>শেয়ার লিংক কোড (ইংরেজি অক্ষরে, ঐচ্ছিক)</label><input id="code" placeholder="যেমন: mela — তাহলে ফেসবুকে শেয়ার লিংক হবে .../p/mela.html"></div>
   </div>
 
   <div class="card">
@@ -76,6 +77,16 @@ a.back{color:var(--maroon);font-weight:600;text-decoration:none;font-size:14px}
   <div class="steps"><b>কীভাবে যোগ করবেন:</b> ① নিচের কোড কপি করুন → ② <b>articles.js</b> খুলুন → ③ <code>window.ARTICLES = [</code> লাইনের ঠিক পরে কোডটি বসান (শেষে একটি কমা <code>,</code> দিন) → ④ সেভ/আপলোড করুন।</div>
 
   <pre id="out">এখানে তৈরি কোড দেখা যাবে…</pre>
+
+  <div class="card" id="sharecard" style="margin-top:24px">
+    <label>📣 ফেসবুকে শেয়ার করার পেজ (হেডলাইন + ছবি দেখাবে)</label>
+    <div class="hint" id="shareinfo">উপরে “কোড তৈরি করুন” চাপলে এখানে খবরটির জন্য আলাদা শেয়ার-পেজ তৈরি হবে।</div>
+    <div class="steps" style="background:#eef4ff;border-color:#b9ccec;color:#1d3a66">
+      <b>এই পেজটা কীভাবে ব্যবহার করবেন:</b> ① নিচের “শেয়ার পেজ কপি” চাপুন → ② GitHub-এ <b>Add file → Create new file</b> দিন → ③ ফাইলের নামের ঘরে লিখুন <code id="sfname">p/...html</code> (<code>p/</code> লিখলেই ফোল্ডারটা নিজে তৈরি হবে) → ④ কপি করা কোড বসিয়ে সেভ করুন → ⑤ ফেসবুকে <b>এই লিংকটা</b> শেয়ার করুন: <code id="surl">…</code>
+    </div>
+    <div class="addrow" style="margin-bottom:10px"><button class="btn mar" onclick="copyShare()">শেয়ার পেজ কপি</button></div>
+    <pre id="share">এখানে শেয়ার-পেজের কোড দেখা যাবে…</pre>
+  </div>
 </div>
 
 <script>
@@ -117,10 +128,53 @@ function gen(){
     +'    body: [\n'+body.join(',\n')+'\n    ]\n'
     +'  },';
   $('#out').textContent=code;
+  buildShare(id);
 }
 window.gen=gen;
 function copyCode(){gen();try{navigator.clipboard.writeText($('#out').textContent)}catch(e){}}
 window.copyCode=copyCode;
+
+/* ---- ফেসবুক শেয়ার পেজ (Open Graph) ---- */
+var SITE='https://dcu-archive.onrender.com'; /* সাইটের ঠিকানা বদলালে শুধু এই লাইনটা বদলান */
+function attr(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function absImg(img){img=(img||'').trim();if(!img)return SITE+'/logo.jpg';if(/^https?:\/\//i.test(img))return img;return SITE+'/'+img.replace(/^\.?\//,'')}
+function buildShare(id){
+  var title=$('#title').value.trim()||'DCU Archive';
+  var desc=$('#excerpt').value.trim()||'DCU Archive — শিক্ষার্থীদের খবর ও লেখা';
+  var img=absImg($('#image').value);
+  var code=($('#code').value||'').toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
+  if(!code) code='p'+Date.now().toString(36).slice(-5);
+  var file='p/'+code+'.html';
+  var shareUrl=SITE+'/'+file;
+  var art=SITE+'/#/a/'+encodeURIComponent(id);
+  var h='<!doctype html>\n<html lang="bn">\n<head>\n'
+    +'<meta charset="utf-8">\n'
+    +'<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    +'<title>'+attr(title)+' — DCU Archive</title>\n'
+    +'<meta name="description" content="'+attr(desc)+'">\n'
+    +'<meta property="og:type" content="article">\n'
+    +'<meta property="og:site_name" content="DCU Archive">\n'
+    +'<meta property="og:title" content="'+attr(title)+'">\n'
+    +'<meta property="og:description" content="'+attr(desc)+'">\n'
+    +'<meta property="og:image" content="'+attr(img)+'">\n'
+    +'<meta property="og:url" content="'+attr(shareUrl)+'">\n'
+    +'<meta name="twitter:card" content="summary_large_image">\n'
+    +'<meta name="twitter:title" content="'+attr(title)+'">\n'
+    +'<meta name="twitter:description" content="'+attr(desc)+'">\n'
+    +'<meta name="twitter:image" content="'+attr(img)+'">\n'
+    +'<meta http-equiv="refresh" content="0; url='+attr(art)+'">\n'
+    +'<link rel="icon" href="/logo.jpg">\n'
+    +'<style>body{font-family:system-ui,"Hind Siliguri",sans-serif;background:#122a4a;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;margin:0;padding:24px}a{color:#ffd79a}</style>\n'
+    +'</head>\n<body>\n<div><p style="font-size:18px">খবরটি লোড হচ্ছে…</p>\n'
+    +'<p><a href="'+attr(art)+'">স্বয়ংক্রিয়ভাবে না খুললে এখানে চাপুন</a></p></div>\n'
+    +'<script>location.replace('+JSON.stringify(art)+')<\/script>\n'
+    +'</body>\n</html>\n';
+  $('#share').textContent=h;
+  $('#sfname').textContent=file;
+  $('#surl').textContent=shareUrl;
+}
+function copyShare(){gen();try{navigator.clipboard.writeText($('#share').textContent)}catch(e){}}
+window.copyShare=copyShare;
 </script>
 </body>
 </html>
