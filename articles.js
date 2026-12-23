@@ -19,7 +19,7 @@ window.ARTICLES = [{
     category: "খবর",
     author: "তিতুমীর ক্যাম্পাস প্রতিনিধি",
     date: "২৩ ডিসেম্বর ২০২৬",
-    image: "Dcu.jpg",
+    image: "Imam.jpg",
     featured: false,
     excerpt: "",
     body: [
